@@ -18,6 +18,10 @@ npm run docs:build
 npm run docs:serve
 ```
 
+The root commands run the documentation targets through Nx. Production builds
+are cached locally; the development and preview servers are not cached.
+Append `-- --skip-nx-cache` to `npm run docs:build` to force a rebuild.
+
 The output is written to `packages/docs/build/`. From `packages/docs`, the
 equivalent commands are `npm run start`, `npm run build`, and `npm run serve`.
 

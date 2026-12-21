@@ -122,10 +122,59 @@ Use Node.js 24 and install dependencies with `npm ci`.
 Run `npm run typecheck` to check library and test types, `npm test` to run tests,
 and `npm run build` to build the packages and documentation.
 
+Nx schedules tasks across the npm workspaces and builds `@expass/core` before
+`@expass/node`. Nx manages a local cache for build and test results.
+Keep the `nx` and `@nx/js` development dependencies on the same version.
+
+| Command | Purpose |
+| --- | --- |
+| `npm run typecheck` | Check library and test types through Nx |
+| `npm test` | Run the library tests and their build prerequisites |
+| `npm run build` | Build both libraries and the documentation |
+| `npm run build:packages` | Build just the two publishable libraries |
+| `npm run clean` | Remove compiled libraries, TypeScript build metadata, and generated documentation |
+| `npm run nx -- show projects` | List workspace projects |
+| `npm run nx -- graph` | Explore project dependencies |
+
+To force a fresh build or test run, append `-- --skip-nx-cache`. Use
+`npm run nx -- reset` to clear Nx's local cache and workspace metadata. Cleaning
+outputs does not delete the task cache; a later build can restore those outputs.
+
 Builds and type checks use native TypeScript 7 via the `@typescript/native` npm
 alias (`tsc`). The `typescript` alias provides the TypeScript 6 compatibility API
 required by `ts-jest` and `ts-node`; `tsc6` is available for comparison.
 Keep both aliases when updating the compiler until those tools support the native API.
+
+## 📦 Versioning and publishing
+
+Nx Release manages `@expass/core` and `@expass/node` as a fixed release group,
+using the existing `v{version}` Git tag convention. The private documentation and
+root packages are excluded. Existing package versions are preserved by this
+migration; a release updates both library versions and their internal dependency.
+
+Preview the next prerelease without publishing, changing package versions, or
+creating a commit or tag:
+
+```bash
+npm run release:dry-run -- 0.1.2-alpha.3 --tag alpha
+```
+
+The version above is an example; choose the next version based on the latest Git
+tag. Nx builds the libraries before versioning. Previewing can produce build
+outputs and populate the local task cache.
+
+To perform a release, start from a clean, committed working tree with the required
+npm publishing credentials, review the preview, and run the corresponding command:
+
+```bash
+npm run release -- 0.1.2-alpha.3 --tag alpha
+```
+
+Use `alpha` for prereleases and `latest` for stable releases. Release versioning
+and changelog generation create a local release commit and `v{version}` tag;
+publishing sends only the two public libraries to npm. CI validates and packs the
+libraries but does not publish npm releases. GitHub Pages deployment remains a
+separate workflow.
 
 ## 🔒 Password-storage guidance
 
