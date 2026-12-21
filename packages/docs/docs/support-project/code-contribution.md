@@ -42,6 +42,10 @@ npm test
 npm run build
 ```
 
+Nx schedules the workspace tasks and builds local dependencies first. To rerun
+tests or builds without reading the local cache, append `-- --skip-nx-cache` to
+the corresponding root command.
+
 The build includes both library packages and the documentation site. For a
 documentation change, you can also preview the site with `npm run docs:start`.
 

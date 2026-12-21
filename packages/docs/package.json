@@ -4,11 +4,12 @@
   "private": true,
   "description": "Expass documentation site (Docusaurus)",
   "scripts": {
-    "start": "npx docusaurus start",
-    "build": "npx docusaurus build",
-    "serve": "npx docusaurus serve",
-    "clear": "npx docusaurus clear",
-    "deploy": "npx docusaurus deploy"
+    "start": "docusaurus start",
+    "build": "docusaurus build",
+    "serve": "docusaurus serve",
+    "clear": "docusaurus clear",
+    "deploy": "docusaurus deploy",
+    "clean": "docusaurus clear && rimraf build"
   },
   "dependencies": {
     "@docusaurus/core": "^3.10.2",
@@ -23,5 +24,41 @@
   },
   "engines": {
     "node": ">=20.19.0"
+  },
+  "nx": {
+    "includedScripts": [
+      "build",
+      "start",
+      "serve",
+      "clear",
+      "clean",
+      "deploy"
+    ],
+    "targets": {
+      "build": {
+        "outputs": [
+          "{projectRoot}/build"
+        ],
+        "inputs": [
+          "production",
+          "^production",
+          {
+            "runtime": "git log -1 --format=%H -- packages/docs"
+          }
+        ]
+      },
+      "start": {
+        "cache": false
+      },
+      "serve": {
+        "cache": false
+      },
+      "clear": {
+        "cache": false
+      },
+      "deploy": {
+        "cache": false
+      }
+    }
   }
 }

@@ -7,11 +7,11 @@
   "license": "GPL-2.0",
   "main": "lib/index.js",
   "scripts": {
-    "prepack": "npm run build",
-    "prepublishOnly": "npm run test",
-    "test": "npx jest",
-    "clean": "npx rimraf lib",
-    "build": "npm run clean && npx tsc -b --force"
+    "prepack": "nx run @expass/core:build",
+    "prepublishOnly": "nx run @expass/core:test",
+    "test": "jest",
+    "clean": "rimraf lib tsconfig.tsbuildinfo",
+    "build": "npm run clean && tsc -b --force"
   },
   "publishConfig": {
     "access": "public"
@@ -31,5 +31,20 @@
   "dependencies": {
     "reflect-metadata": "^0.2.2",
     "tsyringe": "^4.10.0"
+  },
+  "nx": {
+    "includedScripts": [
+      "build",
+      "test",
+      "clean"
+    ],
+    "targets": {
+      "build": {
+        "outputs": [
+          "{projectRoot}/lib",
+          "{projectRoot}/tsconfig.tsbuildinfo"
+        ]
+      }
+    }
   }
 }
