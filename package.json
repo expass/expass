@@ -62,6 +62,12 @@
     },
     "lerna": {
       "semver": "^7.8.6"
+    },
+    "tar": "^7.5.24",
+    "websocket-driver": "^0.8.3",
+    "css-what": "^8.1.0",
+    "node-gyp": {
+      "tar": "^8.1.10"
     }
   },
   "dependencies": {
